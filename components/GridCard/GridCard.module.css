@@ -1,5 +1,13 @@
 .containerCards {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+
   gap: 32px;
+}
+.loadMoreBtn {
+  padding: 14px 48px;
+  width: 176px;
+  margin: 0 auto;
+  margin-top: 32px;
 }

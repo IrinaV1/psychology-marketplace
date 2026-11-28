@@ -1,26 +1,48 @@
 import { Psychologist } from '@/types/psychologist';
 import { db } from './firebase';
-import { ref, get } from 'firebase/database';
+import {
+  ref,
+  get,
+  orderByKey,
+  limitToFirst,
+  query,
+  startAfter,
+} from 'firebase/database';
 
-export async function getPsychologists(): Promise<Psychologist[]> {
+interface PaginatedPsychologists {
+  items: Psychologist[];
+  nextCursor: string | null;
+}
+
+export async function getPsychologists(
+  pageSize: number = 3,
+  pageParam: string | null = null
+): Promise<PaginatedPsychologists> {
   const dbRef = ref(db, 'psychologists');
-  const snapshot = await get(dbRef);
+
+  let q = query(dbRef, orderByKey(), limitToFirst(pageSize));
+
+  if (pageParam) {
+    q = query(
+      dbRef,
+      orderByKey(),
+      startAfter(pageParam),
+      limitToFirst(pageSize)
+    );
+  }
+  const snapshot = await get(q);
+  const items: Psychologist[] = [];
 
   if (snapshot.exists()) {
-    const data = snapshot.val();
-
-    if (Array.isArray(data)) {
-      return data
-        .map((psychologist, index) => ({
-          ...psychologist,
-          id: String(index),
-        }))
-        .filter(Boolean);
-    }
-    return Object.entries(data).map(([key, value]) => ({
-      id: key,
-      ...(value as Omit<Psychologist, 'id'>),
-    }));
+    snapshot.forEach(child => {
+      items.push({
+        id: child.key!,
+        ...(child.val() as Omit<Psychologist, 'id'>),
+      });
+    });
   }
-  return [];
+  const nextCursor =
+    items.length === pageSize ? items[items.length - 1].id : null;
+
+  return { items, nextCursor };
 }

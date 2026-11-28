@@ -86,8 +86,8 @@
 
 .image {
   display: block;
-  width: 100%;
-  height: auto;
+  width: auto;
+  /* height: auto; */
   object-fit: cover;
   border-radius: 10px;
 }

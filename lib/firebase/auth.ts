@@ -7,7 +7,6 @@ import {
   updateProfile,
 } from 'firebase/auth';
 
-// Registration
 export const registerUser = async (
   name: string,
   email: string,
@@ -26,7 +25,6 @@ export const registerUser = async (
   };
 };
 
-// Login
 export const loginUser = async (
   email: string,
   password: string
@@ -40,12 +38,10 @@ export const loginUser = async (
   };
 };
 
-// Logout
 export const logoutUser = async (): Promise<void> => {
   await signOut(auth);
 };
 
-// User
 export const getCurrentUser = async (): Promise<User | null> => {
   const user = auth.currentUser;
   if (!user) {
