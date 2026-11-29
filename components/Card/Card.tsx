@@ -80,7 +80,7 @@ export default function Card({ psychologist }: CardProps) {
           </button>
         ) : (
           <div className={css.reviews}>
-            <ReviewList />
+            <ReviewList reviews={psychologist.reviews} />
             <Button className={css.btnAppointment} onClick={openModal}>
               Make an appointment
             </Button>
@@ -93,10 +93,13 @@ export default function Card({ psychologist }: CardProps) {
             <use href="/icons.svg#icon-star" />
           </svg>
           <p className={css.rating}>
-            Rating: <span>4.75</span>
+            Rating: <span>{psychologist.rating}</span>
           </p>
           <p className={css.price}>
-            Price / 1 hour: <span className={css.accentPrice}>120$</span>
+            Price / 1 hour:{' '}
+            <span className={css.accentPrice}>
+              {psychologist.price_per_hour}$
+            </span>
           </p>
         </div>
       </div>

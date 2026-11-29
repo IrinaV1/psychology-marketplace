@@ -1,15 +1,16 @@
+import { Review } from '@/types/psychologist';
 import { ReviewCard } from '../ReviewCard/ReviewCard';
 import css from './ReviewList.module.css';
 
-export default function ReviewList() {
+interface ReviewListProps {
+  reviews: Review[];
+}
+export default function ReviewList({ reviews }: ReviewListProps) {
   return (
     <ul className={css.reviewList}>
-      {/* {reviews.map(review => ( */}
-      <ReviewCard
-      //   key={review.id}
-      />
-      <ReviewCard />
-      {/* ))} */}
+      {reviews.map((review, index) => (
+        <ReviewCard key={`${review.reviewer}-${index}`} review={review} />
+      ))}
     </ul>
   );
 }

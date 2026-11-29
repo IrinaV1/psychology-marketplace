@@ -40,7 +40,6 @@
   flex-direction: column;
   justify-content: flex-start;
   gap: 24px;
-  margin-bottom: 14px;
 }
 /* .containerInfo > :last-child {
   margin-top: -10px;
@@ -116,6 +115,7 @@
   width: 82px;
   height: 24px;
   margin-bottom: 0;
+  margin-top: 14px;
 }
 .cardMeta {
   position: absolute;
