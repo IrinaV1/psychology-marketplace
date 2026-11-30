@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import css from './Filters.module.css';
 
+interface FiltersProps {
+  selectedSort: string;
+  onSortChange: (value: string) => void;
+}
 const options = [
   { value: 'a-z', label: 'A to Z' },
   { value: 'z-a', label: 'Z to A' },
@@ -13,8 +17,7 @@ const options = [
   { value: 'all', label: 'Show all' },
 ] as const;
 
-export default function Filters() {
-  const [selected, setSelected] = useState('a-z');
+export default function Filters({ selectedSort, onSortChange }: FiltersProps) {
   const [isOpen, setIsOpen] = useState(false);
   const selectRef = useRef<HTMLDivElement>(null);
 
@@ -32,7 +35,7 @@ export default function Filters() {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
-  const selectedOption = options.find(option => option.value === selected);
+  const selectedOption = options.find(option => option.value === selectedSort);
   return (
     <div className={css.filters}>
       <p className={css.title}>Filters</p>
@@ -61,10 +64,10 @@ export default function Filters() {
               <button
                 type="button"
                 className={`${css.option} ${
-                  selected === option.value ? css.active : ''
+                  selectedSort === option.value ? css.active : ''
                 }`}
                 onClick={() => {
-                  setSelected(option.value);
+                  onSortChange(option.value);
                   setIsOpen(false);
                 }}
               >

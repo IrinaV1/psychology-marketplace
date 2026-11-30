@@ -1,14 +1,12 @@
 import css from './Psychologists.module.css';
 
-import Filters from '@/components/Filters/Filters';
-import GridCard from '@/components/GridCard/GridCard';
+import PsychologistsClient from './PsychologistsClient';
 
 export default function PsychologistsPage() {
   return (
     <main className={css.main}>
       <div className="container">
-        <Filters />
-        <GridCard />
+        <PsychologistsClient />
       </div>
     </main>
   );
