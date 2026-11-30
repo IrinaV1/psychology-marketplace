@@ -1,36 +1,11 @@
 import { Psychologist } from '@/types/psychologist';
 import { db } from './firebase';
-import {
-  ref,
-  get,
-  orderByKey,
-  limitToFirst,
-  query,
-  startAfter,
-} from 'firebase/database';
+import { ref, get } from 'firebase/database';
 
-interface PaginatedPsychologists {
-  items: Psychologist[];
-  nextCursor: string | null;
-}
-
-export async function getPsychologists(
-  pageSize: number = 3,
-  pageParam: string | null = null
-): Promise<PaginatedPsychologists> {
+export async function getPsychologists(): Promise<Psychologist[]> {
   const dbRef = ref(db, 'psychologists');
 
-  let q = query(dbRef, orderByKey(), limitToFirst(pageSize));
-
-  if (pageParam) {
-    q = query(
-      dbRef,
-      orderByKey(),
-      startAfter(pageParam),
-      limitToFirst(pageSize)
-    );
-  }
-  const snapshot = await get(q);
+  const snapshot = await get(dbRef);
   const items: Psychologist[] = [];
 
   if (snapshot.exists()) {
@@ -41,8 +16,6 @@ export async function getPsychologists(
       });
     });
   }
-  const nextCursor =
-    items.length === pageSize ? items[items.length - 1].id : null;
 
-  return { items, nextCursor };
+  return items;
 }

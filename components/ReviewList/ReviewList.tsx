@@ -9,7 +9,7 @@ export default function ReviewList({ reviews }: ReviewListProps) {
   return (
     <ul className={css.reviewList}>
       {reviews.map((review, index) => (
-        <ReviewCard key={`${review.reviewer}-${index}`} review={review} />
+        <ReviewCard key={`${review.reviewer}_${index}`} review={review} />
       ))}
     </ul>
   );
