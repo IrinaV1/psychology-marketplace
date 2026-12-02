@@ -150,11 +150,7 @@
 .accentPrice {
   color: #38cd3e;
 }
-.cardHeart {
-  fill: transparent;
-  stroke-width: 2px;
-  stroke: #191a15;
-}
+
 .favoriteButton {
   position: absolute;
   top: 24px;
@@ -164,8 +160,22 @@
   justify-content: center;
   padding: 0;
   border: none;
-  background: transparent;
+  background-color: transparent;
   cursor: pointer;
+}
+.cardHeart {
+  fill: transparent;
+  stroke-width: 2px;
+  stroke: #191a15;
+  transition:
+    fill 250ms ease,
+    stroke 250ms ease,
+    transform 200ms ease;
+}
+.activeCardHeart {
+  fill: #fc832c;
+  stroke-width: 2px;
+  stroke: #fc832c;
 }
 .reviews {
   margin-top: 48px;

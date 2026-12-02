@@ -8,6 +8,7 @@ import Button from '../Button/Button';
 import Modal from '../Modal/Modal';
 import AppointmentForm from '../AppointmentForm/AppointmentForm';
 import { Psychologist } from '@/types/psychologist';
+import { useFavoritesStore } from '@/lib/store/favoritesStore';
 
 interface CardProps {
   psychologist: Psychologist;
@@ -16,6 +17,10 @@ interface CardProps {
 export default function Card({ psychologist }: CardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+
+  const favorites = useFavoritesStore(state => state.favorites);
+  const toggleFavorites = useFavoritesStore(state => state.toggleFavorites);
+  const isFavorites = favorites.includes(psychologist.id);
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -107,8 +112,13 @@ export default function Card({ psychologist }: CardProps) {
         className={css.favoriteButton}
         type="button"
         aria-label="Add to favorites"
+        onClick={() => toggleFavorites(psychologist.id)}
       >
-        <svg className={css.cardHeart} width="26" height="26">
+        <svg
+          className={`${css.cardHeart} ${isFavorites ? css.activeCardHeart : ''}`}
+          width="26"
+          height="26"
+        >
           <use href="/icons.svg#icon-heart" />
         </svg>
       </button>
