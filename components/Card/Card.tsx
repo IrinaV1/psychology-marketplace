@@ -8,7 +8,13 @@ import Button from '../Button/Button';
 import Modal from '../Modal/Modal';
 import AppointmentForm from '../AppointmentForm/AppointmentForm';
 import { Psychologist } from '@/types/psychologist';
-import { useFavoritesStore } from '@/lib/store/favoritesStore';
+import { useAuthStore } from '@/lib/store/authStore';
+import {
+  addFavorite,
+  removeFavorite,
+  getFavorites,
+} from '@/lib/firebase/database';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 interface CardProps {
   psychologist: Psychologist;
@@ -18,12 +24,47 @@ export default function Card({ psychologist }: CardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const favorites = useFavoritesStore(state => state.favorites);
-  const toggleFavorites = useFavoritesStore(state => state.toggleFavorites);
-  const isFavorites = favorites.includes(psychologist.id);
+  const user = useAuthStore(state => state.user);
+  const isLoading = useAuthStore(state => state.isLoading);
 
+  const queryClient = useQueryClient();
+
+  const { data: favorites = [] } = useQuery({
+    queryKey: ['favorites', user?.localId],
+    queryFn: () => getFavorites(user!.localId),
+    enabled: !!user,
+  });
+  const isFavorites = favorites.includes(psychologist.id);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
+
+  const handleFavoriteClick = async () => {
+    if (isLoading) return;
+    if (!user) {
+      <Modal onClose={() => closeModal()}>
+        Please log in to manage favorites.
+      </Modal>;
+      return;
+    }
+    try {
+      if (isFavorites) {
+        await removeFavorite(user.localId, psychologist.id);
+        queryClient.setQueryData<string[]>(
+          ['favorites', user.localId],
+          oldFavorites =>
+            (oldFavorites ?? []).filter(id => id !== psychologist.id)
+        );
+      } else {
+        await addFavorite(user.localId, psychologist.id);
+        queryClient.setQueryData<string[]>(
+          ['favorites', user.localId],
+          oldFavorites => [...(oldFavorites ?? []), psychologist.id]
+        );
+      }
+    } catch (error) {
+      console.error('Failed to update favorites:', error);
+    }
+  };
 
   return (
     <div className={css.cardContainer}>
@@ -111,8 +152,8 @@ export default function Card({ psychologist }: CardProps) {
       <button
         className={css.favoriteButton}
         type="button"
-        aria-label="Add to favorites"
-        onClick={() => toggleFavorites(psychologist.id)}
+        aria-label={isFavorites ? 'Remove from favorites' : 'Add to favorites'}
+        onClick={handleFavoriteClick}
       >
         <svg
           className={`${css.cardHeart} ${isFavorites ? css.activeCardHeart : ''}`}

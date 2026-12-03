@@ -4,6 +4,7 @@ import { create } from 'zustand';
 interface AuthState {
   user: User | null;
   setUser: (user: User) => void;
+
   clearUser: () => void;
   isLoading: boolean;
   setIsLoading: (value: boolean) => void;
