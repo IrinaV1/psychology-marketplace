@@ -3,8 +3,6 @@
 import css from './Favorites.module.css';
 import { useQuery } from '@tanstack/react-query';
 import Filters from '@/components/Filters/Filters';
-import Card from '@/components/Card/Card';
-import Button from '@/components/Button/Button';
 import { useAuthStore } from '@/lib/store/authStore';
 
 import { useRouter } from 'next/navigation';
@@ -13,6 +11,7 @@ import Modal from '@/components/Modal/Modal';
 import { useState } from 'react';
 
 import { getFavorites, getPsychologists } from '@/lib/firebase/database';
+import GridCard from '@/components/GridCard/GridCard';
 
 export default function FavoritesClient() {
   const [selectedSort, setSelectedSort] = useState('popular');
@@ -20,8 +19,6 @@ export default function FavoritesClient() {
 
   const user = useAuthStore(state => state.user);
   const isAuthLoading = useAuthStore(state => state.isLoading);
-  // const favoritesIds = useFavoritesStore(state => state.favorites);
-  // const setFavorites = useFavoritesStore(state => state.setFavorites);
 
   const { data: favoritesIds = [], isLoading: isFavoritesLoading } = useQuery({
     queryKey: ['favorites', user?.localId],
@@ -83,15 +80,10 @@ export default function FavoritesClient() {
     <main className={css.main}>
       <div className="container">
         <Filters selectedSort={selectedSort} onSortChange={setSelectedSort} />
-        {favorites.length === 0 ? (
-          <p>You haven&apos;t added any psychologists to your favorites yet.</p>
+        {favorites.length > 0 ? (
+          <GridCard psychologists={favorites} />
         ) : (
-          favorites.map(psychologist => (
-            <Card key={psychologist.id} psychologist={psychologist} />
-          ))
-        )}
-        {favorites.length > 0 && (
-          <Button className={css.loadMoreBtn}>Load more</Button>
+          <p>You haven&apos;t added any psychologists to your favorites yet.</p>
         )}
       </div>
     </main>

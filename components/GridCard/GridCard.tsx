@@ -5,57 +5,48 @@ import Button from '../Button/Button';
 import Card from '../Card/Card';
 import css from './GridCard.module.css';
 
-import { getPsychologists } from '@/lib/firebase/database';
-import { useQuery } from '@tanstack/react-query';
+import { Psychologist } from '@/types/psychologist';
 
 interface GridCardProps {
-  selectedSort: string;
+  // selectedSort: string;
+  psychologists: Psychologist[];
 }
-export default function GridCard({ selectedSort }: GridCardProps) {
+export default function GridCard({ psychologists }: GridCardProps) {
   const [visibleCount, setVisibleCount] = useState(3);
+  const visiblePsychologists = psychologists.slice(0, visibleCount);
 
-  const {
-    data: psychologists = [],
+  // const sortedPsychologists = [...psychologists].sort((a, b) => {
+  //   switch (selectedSort) {
+  //     case 'a-z':
+  //       return a.name.localeCompare(b.name);
 
-    isLoading,
-  } = useQuery({
-    queryKey: ['psychologists'],
-    queryFn: getPsychologists,
-  });
-  const sortedPsychologists = [...psychologists].sort((a, b) => {
-    switch (selectedSort) {
-      case 'a-z':
-        return a.name.localeCompare(b.name);
+  //     case 'z-a':
+  //       return b.name.localeCompare(a.name);
 
-      case 'z-a':
-        return b.name.localeCompare(a.name);
+  //     case 'popular':
+  //       return b.rating - a.rating;
 
-      case 'popular':
-        return b.rating - a.rating;
+  //     case 'not-popular':
+  //       return a.rating - b.rating;
 
-      case 'not-popular':
-        return a.rating - b.rating;
+  //     case 'less':
+  //       return a.price_per_hour - b.price_per_hour;
 
-      case 'less':
-        return a.price_per_hour - b.price_per_hour;
+  //     case 'greater':
+  //       return b.price_per_hour - a.price_per_hour;
 
-      case 'greater':
-        return b.price_per_hour - a.price_per_hour;
+  //     case 'all':
+  //     default:
+  //       return 0;
+  //   }
+  // });
 
-      case 'all':
-      default:
-        return 0;
-    }
-  });
-
-  const visiblePsychologists = sortedPsychologists.slice(0, visibleCount);
-  if (isLoading) return <p>Loading...</p>;
   return (
     <div className={css.containerCards}>
       {visiblePsychologists.map(psychologist => (
         <Card key={psychologist.id} psychologist={psychologist} />
       ))}
-      {visibleCount < sortedPsychologists.length && (
+      {visibleCount < psychologists.length && (
         <Button
           type="button"
           className={css.loadMoreBtn}
