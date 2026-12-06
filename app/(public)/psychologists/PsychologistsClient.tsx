@@ -4,24 +4,40 @@ import Filters from '@/components/Filters/Filters';
 import GridCard from '@/components/GridCard/GridCard';
 import { getPsychologists } from '@/lib/firebase/database';
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 
 export default function PsychologistsClient() {
   const [selectedSort, setSelectedSort] = useState('a-z');
-  const {
-    data: psychologists = [],
 
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
     isLoading,
-  } = useQuery({
-    queryKey: ['psychologists'],
-    queryFn: getPsychologists,
+    error,
+  } = useInfiniteQuery({
+    queryKey: ['psychologists', selectedSort],
+    queryFn: ({ pageParam }) => getPsychologists(selectedSort, pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: lastPage => {
+      if (lastPage.length < 3) return undefined;
+
+      return lastPage[lastPage.length - 1].id;
+    },
   });
+  const psychologists = data?.pages.flatMap(page => page) ?? [];
   if (isLoading) return <p>Loading...</p>;
 
   return (
     <>
       <Filters selectedSort={selectedSort} onSortChange={setSelectedSort} />
-      <GridCard psychologists={psychologists} />
+      <GridCard
+        psychologists={psychologists}
+        onLoadMore={fetchNextPage}
+        hasNextPage={hasNextPage}
+        isFetchingNextPage={isFetchingNextPage}
+      />
     </>
   );
 }

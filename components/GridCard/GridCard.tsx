@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import Button from '../Button/Button';
 import Card from '../Card/Card';
 import css from './GridCard.module.css';
@@ -9,21 +8,27 @@ import { Psychologist } from '@/types/psychologist';
 
 interface GridCardProps {
   psychologists: Psychologist[];
+  onLoadMore?: () => void;
+  hasNextPage?: boolean;
+  isFetchingNextPage?: boolean;
 }
-export default function GridCard({ psychologists }: GridCardProps) {
-  const [visibleCount, setVisibleCount] = useState(3);
-  const visiblePsychologists = psychologists.slice(0, visibleCount);
-
+export default function GridCard({
+  psychologists,
+  onLoadMore,
+  hasNextPage = false,
+  isFetchingNextPage = false,
+}: GridCardProps) {
   return (
     <div className={css.containerCards}>
-      {visiblePsychologists.map(psychologist => (
+      {psychologists.map(psychologist => (
         <Card key={psychologist.id} psychologist={psychologist} />
       ))}
-      {visibleCount < psychologists.length && (
+      {onLoadMore && hasNextPage && (
         <Button
           type="button"
           className={css.loadMoreBtn}
-          onClick={() => setVisibleCount(prev => prev + 3)}
+          onClick={onLoadMore}
+          disabled={isFetchingNextPage}
         >
           Load More
         </Button>

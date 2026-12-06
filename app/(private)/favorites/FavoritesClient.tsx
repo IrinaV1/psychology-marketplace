@@ -10,7 +10,11 @@ import Modal from '@/components/Modal/Modal';
 
 import { useState } from 'react';
 
-import { getFavorites, getPsychologists } from '@/lib/firebase/database';
+import {
+  getAllPsychologists,
+  getFavorites,
+  getPsychologists,
+} from '@/lib/firebase/database';
 import GridCard from '@/components/GridCard/GridCard';
 
 export default function FavoritesClient() {
@@ -28,7 +32,7 @@ export default function FavoritesClient() {
   const { data: psychologists = [], isLoading: isPsychologistsLoading } =
     useQuery({
       queryKey: ['psychologists'],
-      queryFn: getPsychologists,
+      queryFn: getAllPsychologists,
       enabled: !!user,
     });
 
