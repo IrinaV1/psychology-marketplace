@@ -29,6 +29,7 @@ export default function FavoritesClient() {
     useQuery({
       queryKey: ['psychologists'],
       queryFn: getPsychologists,
+      enabled: !!user,
     });
 
   const handleCloseModal = () => {

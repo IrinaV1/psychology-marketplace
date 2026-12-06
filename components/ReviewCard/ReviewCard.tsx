@@ -23,7 +23,7 @@ export function ReviewCard({ review }: ReviewCardProps) {
         </div>
       </div>
       <div className={css.wrapperReviewDescription}>
-        <p>{review.comment}</p>
+        <p className={css.reviewDescription}>{review.comment}</p>
       </div>
     </li>
   );

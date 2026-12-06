@@ -16,6 +16,8 @@ export default function PsychologistsClient() {
     queryKey: ['psychologists'],
     queryFn: getPsychologists,
   });
+  if (isLoading) return <p>Loading...</p>;
+
   return (
     <>
       <Filters selectedSort={selectedSort} onSortChange={setSelectedSort} />

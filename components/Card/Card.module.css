@@ -41,9 +41,7 @@
   justify-content: flex-start;
   gap: 24px;
 }
-/* .containerInfo > :last-child {
-  margin-top: -10px;
-} */
+
 .wrapperAbout {
   max-width: 174px;
   display: flex;
@@ -87,7 +85,7 @@
 
 .itemLabel {
   font-weight: 500;
-  font-size: 16px;
+  font-size: clamp(13px, 1.1vw + 10px, 16px);
   line-height: 1.5;
   color: #8a8a89;
 }
@@ -98,7 +96,7 @@
 
 .description {
   font-weight: 400;
-  font-size: 16px;
+  font-size: clamp(13px, 1.1vw + 10px, 16px);
   line-height: 1.25;
   color: rgba(25, 26, 21, 0.5);
 }
@@ -152,18 +150,22 @@
 }
 
 .favoriteButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   position: absolute;
   top: 24px;
   right: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 0;
   border: none;
   background-color: transparent;
   cursor: pointer;
+  width: 26px;
+  height: 26px;
 }
 .cardHeart {
+  width: 26px;
+  height: 26px;
   fill: transparent;
   stroke-width: 2px;
   stroke: #191a15;
@@ -185,4 +187,33 @@
   align-self: flex-start;
   margin-top: 40px;
   width: 227px;
+}
+@media screen and (max-width: 725px) {
+  .cardContainer {
+    flex-direction: column;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .item {
+    height: auto;
+  }
+  .containerAvatar {
+    margin-top: 35px;
+  }
+  .cardMeta {
+    left: 24px;
+  }
+}
+@media screen and (max-width: 451px) {
+  .containerAvatar {
+    margin-top: 70px;
+  }
+  .cardStats {
+    flex-wrap: wrap;
+  }
+  .cardMeta {
+    top: 24px;
+    left: 24px;
+  }
 }
