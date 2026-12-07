@@ -10,14 +10,11 @@ import Modal from '@/components/Modal/Modal';
 
 import { useState } from 'react';
 
-import {
-  getAllPsychologists,
-  getFavorites,
-  getPsychologists,
-} from '@/lib/firebase/database';
+import { getFavorites, getPsychologists } from '@/lib/firebase/database';
 import GridCard from '@/components/GridCard/GridCard';
 
 export default function FavoritesClient() {
+  const [visibleCount, setVisibleCount] = useState(3);
   const [selectedSort, setSelectedSort] = useState('popular');
   const router = useRouter();
 
@@ -31,8 +28,8 @@ export default function FavoritesClient() {
   });
   const { data: psychologists = [], isLoading: isPsychologistsLoading } =
     useQuery({
-      queryKey: ['psychologists'],
-      queryFn: getAllPsychologists,
+      queryKey: ['psychologists', 'all', selectedSort],
+      queryFn: () => getPsychologists(selectedSort),
       enabled: !!user,
     });
 
@@ -61,32 +58,27 @@ export default function FavoritesClient() {
     return <p>Loading...</p>;
   }
 
-  const favorites = psychologists
-    .filter(psychologist => favoritesIds.includes(psychologist.id))
-    .sort((a, b) => {
-      switch (selectedSort) {
-        case 'a-z':
-          return a.name.localeCompare(b.name);
-        case 'z-a':
-          return b.name.localeCompare(a.name);
-        case 'less-10':
-          return a.price_per_hour - b.price_per_hour;
-        case 'greater-10':
-          return b.price_per_hour - a.price_per_hour;
-        case 'not-popular':
-          return a.rating - b.rating;
-        case 'popular':
-        default:
-          return b.rating - a.rating;
-      }
-    });
+  const favorites = psychologists.filter(psychologist =>
+    favoritesIds.includes(psychologist.id)
+  );
 
+  const visibleFavorites = favorites.slice(0, visibleCount);
   return (
     <main className={css.main}>
       <div className="container">
-        <Filters selectedSort={selectedSort} onSortChange={setSelectedSort} />
+        <Filters
+          selectedSort={selectedSort}
+          onSortChange={value => {
+            setSelectedSort(value);
+            setVisibleCount(3);
+          }}
+        />
         {favorites.length > 0 ? (
-          <GridCard psychologists={favorites} />
+          <GridCard
+            psychologists={visibleFavorites}
+            onLoadMore={() => setVisibleCount(prev => prev + 3)}
+            hasNextPage={visibleCount < favorites.length}
+          />
         ) : (
           <p>You haven&apos;t added any psychologists to your favorites yet.</p>
         )}

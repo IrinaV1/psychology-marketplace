@@ -7,51 +7,65 @@ import {
   orderByKey,
   orderByChild,
   limitToFirst,
+  limitToLast,
   startAfter,
+  endBefore,
   set,
   remove,
-  limitToLast,
 } from 'firebase/database';
 
+type SortCursor = {
+  value: string | number;
+  key: string;
+};
+
 export async function getPsychologists(
-  sort = 'a-z',
-  lastKey?: string
+  sort = 'all',
+  cursor?: SortCursor,
+  limit?: number
 ): Promise<Psychologist[]> {
   const dbRef = ref(db, 'psychologists');
+
+  const isDescending = ['z-a', 'greater', 'popular'].includes(sort);
+
+  const isByKey = sort === 'all';
+
+  const sortField =
+    sort === 'a-z' || sort === 'z-a'
+      ? 'name'
+      : sort === 'less' || sort === 'greater'
+        ? 'price_per_hour'
+        : 'rating';
   let dbQuery;
-
-  switch (sort) {
-    case 'a-z':
-      dbQuery = query(
-        dbRef,
-        orderByChild('name'),
-        ...(lastKey ? [startAfter(lastKey)] : []),
-        limitToFirst(3)
-      );
-      break;
-
-    case 'z-a':
-      dbQuery = query(dbRef, orderByChild('name'), limitToLast(3));
-      break;
-
-    case 'less':
-      dbQuery = query(dbRef, orderByChild('price_per_hour'), limitToFirst(3));
-      break;
-
-    case 'greater':
-      dbQuery = query(dbRef, orderByChild('price_per_hour'), limitToLast(3));
-      break;
-
-    case 'popular':
-      dbQuery = query(dbRef, orderByChild('rating'), limitToLast(3));
-      break;
-
-    case 'not-popular':
-      dbQuery = query(dbRef, orderByChild('rating'), limitToFirst(3));
-      break;
-
-    default:
-      dbQuery = query(dbRef, orderByKey(), limitToFirst(3));
+  if (limit === undefined) {
+    dbQuery = query(dbRef, isByKey ? orderByKey() : orderByChild(sortField));
+  } else if (isByKey) {
+    dbQuery = cursor
+      ? query(
+          dbRef,
+          orderByKey(),
+          startAfter(cursor.value),
+          limitToFirst(limit)
+        )
+      : query(dbRef, orderByKey(), limitToFirst(limit));
+  } else if (isDescending) {
+    dbQuery = cursor
+      ? query(
+          dbRef,
+          orderByChild(sortField),
+          endBefore(cursor.value, cursor.key),
+          limitToLast(limit)
+        )
+      : query(dbRef, orderByChild(sortField), limitToLast(limit));
+  } else {
+    dbQuery = cursor
+      ? query(
+          dbRef,
+          orderByChild(sortField),
+          startAfter(cursor.value, cursor.key),
+          limitToFirst(limit)
+        )
+      : query(dbRef, orderByChild(sortField), limitToFirst(limit));
   }
   const snapshot = await get(dbQuery);
   const items: Psychologist[] = [];
@@ -66,27 +80,9 @@ export async function getPsychologists(
       });
     });
   }
-  if (sort === 'z-a' || sort === 'greater' || sort === 'popular') {
+
+  if (isDescending) {
     items.reverse();
-  }
-  return items;
-}
-
-export async function getAllPsychologists(): Promise<Psychologist[]> {
-  const dbRef = ref(db, 'psychologists');
-  const snapshot = await get(dbRef);
-
-  const items: Psychologist[] = [];
-
-  if (snapshot.exists()) {
-    snapshot.forEach(child => {
-      const psychologist = child.val() as Psychologist;
-
-      items.push({
-        ...psychologist,
-        id: child.key!,
-      });
-    });
   }
 
   return items;
