@@ -15,6 +15,7 @@
   background-color: #fc832c;
   color: #fbfbfb;
   border: none;
+  transition: background-color 0.2s ease;
 }
 .primary:hover {
   background-color: #f37113;
@@ -24,10 +25,13 @@
   border: 1px solid rgba(25, 26, 21, 0.2);
   padding: 14px 39px;
   background-color: transparent;
+  transition: background-color 0.2s ease;
 }
 
 .outline:hover {
   background-color: #f37113;
+  color: #fbfbfb;
+  border: 1px solid #f37113;
 }
 
 .button:disabled {
@@ -39,7 +43,10 @@
   border: 1px solid rgba(25, 26, 21, 0.2);
   background-color: transparent;
   padding: 14px 39px;
+  transition: background-color 0.2s ease;
 }
 .logoutBtn:hover {
   background-color: #f37113;
+  color: #fbfbfb;
+  border: 1px solid #f37113;
 }
