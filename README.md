@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Psychologists Marketplace
+
+A web application that helps users find psychologists, explore their profiles, add specialists to favorites, and submit appointment requests.
+
+## Features
+
+- **Authentication** — user registration, login, logout, and authentication state management using Firebase Authentication.
+- **Psychologists Catalog** — browse psychologist profiles with detailed information.
+- **Sorting** — sort psychologists alphabetically, by hourly price, and by rating in ascending or descending order.
+- **Load More** — load psychologist cards in batches of three.
+- **Favorites** — add and remove psychologists from favorites. Favorites are stored in Firebase Realtime Database and persist after page reloads.
+- **Psychologist Details** — expand cards to view additional information and client reviews.
+- **Appointment Requests** — submit appointment requests through a modal form with validation.
+- **Form Validation** — validate forms using React Hook Form and Yup.
+- **Responsive Design** — layouts adapted for desktop, tablet, and mobile screens (320px–1440px).
+- **Modal Windows** — close modal windows using the close button, backdrop click, or Escape key.
+
+## Pages
+
+- **Home** — landing page introducing the application and providing navigation to the psychologists catalog.
+- **Psychologists** — catalog of psychologists with sorting and pagination.
+- **Favorites** — private page displaying psychologists saved by the authenticated user.
+
+## Technologies
+
+- Next.js
+- React
+- TypeScript
+- Firebase Authentication
+- Firebase Realtime Database
+- TanStack Query
+- Zustand
+- React Hook Form
+- Yup
+- CSS Modules
+- React Hot Toast
+
+## Firebase
+
+Firebase is used for authentication and data storage.
+
+The Realtime Database contains:
+- `psychologists` — psychologist profiles.
+- `favorites` — favorite psychologist IDs associated with individual users.
+- `appointments` — submitted appointment requests.
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file in the project root and add your Firebase configuration:
+
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
+NEXT_PUBLIC_FIREBASE_DATABASE_URL=your_database_url
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+```
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Build the project
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+## Design
 
-To learn more about Next.js, take a look at the following resources:
+- **Figma Design:** YOUR_FIGMA_LINK
+- **Technical Specification:** Psychologists Marketplace assignment.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The application is deployed on Vercel.
 
-## Deploy on Vercel
+**Live Demo:** YOUR_DEPLOYED_URL
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Developed as a web development project using Next.js, TypeScript, and Firebase.
