@@ -5,6 +5,8 @@ import GridCard from '@/components/GridCard/GridCard';
 import { getPsychologists } from '@/lib/firebase/database';
 import { useState } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
+import Loader from '@/components/Loader/Loader';
+import css from './Psychologists.module.css';
 
 export default function PsychologistsClient() {
   const [selectedSort, setSelectedSort] = useState('a-z');
@@ -38,7 +40,13 @@ export default function PsychologistsClient() {
     });
   const psychologists = data?.pages.flatMap(page => page) ?? [];
 
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading) {
+    return (
+      <div className={css.pageLoader}>
+        <Loader />
+      </div>
+    );
+  }
 
   return (
     <>

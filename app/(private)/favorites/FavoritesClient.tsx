@@ -11,6 +11,7 @@ import { useState } from 'react';
 
 import { getFavorites, getPsychologists } from '@/lib/firebase/database';
 import GridCard from '@/components/GridCard/GridCard';
+import Loader from '@/components/Loader/Loader';
 
 export default function FavoritesClient() {
   const [visibleCount, setVisibleCount] = useState(3);
@@ -54,7 +55,11 @@ export default function FavoritesClient() {
   }
 
   if (isFavoritesLoading || isPsychologistsLoading) {
-    return <p>Loading...</p>;
+    return (
+      <div className={css.pageLoader}>
+        <Loader />
+      </div>
+    );
   }
 
   const favorites = psychologists.filter(psychologist =>

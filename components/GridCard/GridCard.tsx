@@ -2,6 +2,7 @@
 
 import Button from '../Button/Button';
 import Card from '../Card/Card';
+import Loader from '../Loader/Loader';
 import css from './GridCard.module.css';
 
 import { Psychologist } from '@/types/psychologist';
@@ -23,16 +24,20 @@ export default function GridCard({
       {psychologists.map(psychologist => (
         <Card key={psychologist.id} psychologist={psychologist} />
       ))}
-      {onLoadMore && hasNextPage && (
-        <Button
-          type="button"
-          className={css.loadMoreBtn}
-          onClick={onLoadMore}
-          disabled={isFetchingNextPage}
-        >
-          Load More
-        </Button>
-      )}
+      {onLoadMore &&
+        hasNextPage &&
+        (isFetchingNextPage ? (
+          <Loader />
+        ) : (
+          <Button
+            type="button"
+            className={css.loadMoreBtn}
+            onClick={onLoadMore}
+            disabled={isFetchingNextPage}
+          >
+            Load More
+          </Button>
+        ))}
     </div>
   );
 }
