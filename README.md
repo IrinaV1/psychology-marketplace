@@ -18,9 +18,20 @@ A web application that helps users find psychologists, explore their profiles, a
 ## Pages
 
 - **Home** — landing page introducing the application and providing navigation to the psychologists catalog.
-- **Psychologists** — catalog of psychologists with sorting and pagination.
-- **Favorites** — private page displaying psychologists saved by the authenticated user.
+### Home Page
+![Home Page](./public/screenshots/home.png)
 
+- **Psychologists** — catalog of psychologists with sorting and pagination.
+### Psychologists Page
+![Psychologists Page](./public/screenshots/psychologists.png)
+
+
+- **Favorites** — private page displaying psychologists saved by the authenticated user
+### Favorites Page
+![Favorites Page](./public/screenshots/favorites.png)
+
+### Appointment Form
+![Appointment Form](./public/screenshots/appointment.png)
 ## Technologies
 
 - Next.js
