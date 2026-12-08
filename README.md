@@ -18,7 +18,6 @@ A web application that helps users find psychologists, explore their profiles, s
 | [🛠 Technologies](#-technologies) | Tools and libraries |
 | [🔥 Firebase](#-firebase-database) | Database structure |
 | [🚀 Getting Started](#-getting-started) | Installation guide |
-| [🎨 Design](#-design) | Figma design |
 | [🌐 Deployment](#-deployment) | Live application |
 
 ---
@@ -140,12 +139,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 npm run build
 ```
 
----
-
-## 🎨 Design
-
-- **Figma Design:** [View Design](https://www.figma.com/design/8kcc4JQiH3E4fnGku6t9tE/Petl%F0%9F%92%9Bve--Copy-?t=9poDMqdCApl31wrQ-0)
-- **Technical Specification:** Psychologists Marketplace assignment.
 
 ---
 
