@@ -10,8 +10,6 @@
   border-radius: 30px;
   cursor: pointer;
   transition: background-color 0.2s ease;
-
-  /* margin-top: 22px; */
 }
 .primary {
   background-color: #fc832c;

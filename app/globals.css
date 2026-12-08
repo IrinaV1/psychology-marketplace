@@ -72,12 +72,6 @@ button {
   margin: 0 auto;
 }
 
-/* @media screen and (max-width: 1439px) {
-  .container {
-    padding-inline: clamp(34px, 5vw, 64px);
-  }
-} */
-
 @media screen and (max-width: 767px) {
   .container {
     padding-inline: clamp(16px, calc(16px + (100vw - 320px) * 0.0709), 34px);

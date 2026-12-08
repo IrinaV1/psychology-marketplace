@@ -16,14 +16,3 @@ const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export const db = getDatabase(app);
-
-// import axios from 'axios';
-// export const databaseApi = axios.create({
-//   baseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL,
-// });
-// export const firebaseApi = axios.create({
-//   baseURL: 'https://identitytoolkit.googleapis.com/v1/accounts',
-//   params: {
-//     key: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-//   },
-// });

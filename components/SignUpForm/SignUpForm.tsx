@@ -11,7 +11,6 @@ import {
   RegistrationFormValues,
 } from './SignUpForm-schema';
 import { registerUser } from '@/lib/firebase/auth';
-import axios from 'axios';
 import { useAuthStore } from '@/lib/store/authStore';
 
 interface SignUpFormProps {
@@ -38,24 +37,22 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
     setIsLoading(true);
     try {
       const user = await registerUser(data.username, data.email, data.password);
-      // router.push('/psychologists');
       setUser(user);
       onSuccess?.();
     } catch (error) {
-      if (axios.isAxiosError(error)) {
-        const errorMessage = error.response?.data?.error;
-
-        if (errorMessage === 'auth/email-already-in-use') {
+      const code = (error as { code?: string }).code;
+      switch (code) {
+        case 'auth/email-already-in-use':
           setError('This email is already registered.');
-        } else if (errorMessage === 'auth/weak-password') {
+          break;
+        case 'auth/weak-password':
           setError('Password should be at least 6 characters.');
-        } else if (errorMessage === 'auth/invalid-email') {
+          break;
+        case 'auth/invalid-email':
           setError('Please enter a valid email address.');
-        } else {
+          break;
+        default:
           setError('Registration failed. Please try again.');
-        }
-      } else {
-        setError('Registration failed. Please try again.');
       }
     } finally {
       setIsLoading(false);
@@ -126,7 +123,7 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
 
         <div className={css.actions}>
           <Button type="submit" className={css.btnSignUp}>
-            Sign Up
+            {isLoading ? <span className={css.loader} /> : 'Sign Up'}
           </Button>
         </div>
 

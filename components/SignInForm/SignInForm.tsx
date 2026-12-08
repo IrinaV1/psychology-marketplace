@@ -8,7 +8,6 @@ import { LoginFormValues } from './SignInForm-schema';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { loginUser } from '@/lib/firebase/auth';
 
-import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/lib/store/authStore';
 
@@ -24,16 +23,19 @@ export default function SignInForm() {
   const onSubmit: SubmitHandler<LoginFormValues> = async data => {
     try {
       setIsLoading(true);
+      setError('');
       const user = await loginUser(data.email, data.password);
 
       setUser(user);
       router.push('/psychologists');
     } catch (error) {
-      if (axios.isAxiosError(error)) {
-        const errorMessage = error.response?.data?.error;
-      } else {
-        console.error(error);
-      }
+      const code = (error as { code?: string }).code;
+
+      setError(
+        code === 'auth/invalid-credential'
+          ? 'Invalid email or password'
+          : 'Something went wrong. Please try again.'
+      );
     } finally {
       setIsLoading(false);
     }
@@ -47,11 +49,7 @@ export default function SignInForm() {
           continue your search for a psychologist.
         </p>
       </div>
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        // action={handleSubmit}
-        className={css.form}
-      >
+      <form onSubmit={handleSubmit(onSubmit)} className={css.form}>
         <div className={css.formGroup}>
           <label htmlFor="email" className={css.visuallyHidden}>
             Email
@@ -88,7 +86,7 @@ export default function SignInForm() {
 
         <div className={css.actions}>
           <Button type="submit" className={css.btnSignIn}>
-            Log In
+            {isLoading ? <span className={css.loader} /> : 'Log In'}
           </Button>
         </div>
 
