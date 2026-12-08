@@ -4,11 +4,59 @@ import Image from 'next/image';
 import Button from '../Button/Button';
 import css from './AppointmentForm.module.css';
 import TimePicker from '../TimePicker/TimePicker';
-import { useState } from 'react';
+import {
+  appointmentFormSchema,
+  AppointmentFormValues,
+} from './appointmentForm-schema';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { useForm } from 'react-hook-form';
 
-export default function AppointmentForm() {
-  const [time, setTime] = useState('00:00');
-  const [selectedTime, setSelectedTime] = useState('09:30');
+import toast from 'react-hot-toast';
+import { addAppointment } from '@/lib/firebase/database';
+import { Appointment } from '@/types/psychologist';
+type AppointmentFormProps = {
+  psychologistId: string;
+  onClose: () => void;
+};
+
+export default function AppointmentForm({
+  psychologistId,
+  onClose,
+}: AppointmentFormProps) {
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors },
+  } = useForm<AppointmentFormValues>({
+    resolver: yupResolver(appointmentFormSchema),
+    mode: 'onChange',
+    defaultValues: {
+      name: '',
+      phone: '',
+      time: '09:30',
+      email: '',
+      comment: '',
+    },
+  });
+  const onSubmit = async (data: AppointmentFormValues) => {
+    try {
+      const appointment: Appointment = {
+        ...data,
+        psychologistId,
+        createdAt: Date.now(),
+      };
+
+      await addAppointment(appointment);
+
+      toast.success('Your appointment request has been sent successfully!');
+      onClose();
+    } catch (error) {
+      console.error('Failed to create appointment:', error);
+      toast.error('Failed to send appointment request');
+    }
+  };
   return (
     <div className={css.mainContent}>
       <div className={css.containerTitle}>
@@ -35,10 +83,7 @@ export default function AppointmentForm() {
           <p className={css.userName}>Dr. Sarah Davis</p>
         </div>
       </div>
-      <form
-        // action={handleSubmit}
-        className={css.form}
-      >
+      <form onSubmit={handleSubmit(onSubmit)} className={css.form} noValidate>
         <div className={css.formGroup}>
           <label htmlFor="name" className={css.visuallyHidden}>
             Name
@@ -46,11 +91,11 @@ export default function AppointmentForm() {
           <input
             id="name"
             type="text"
-            name="name"
             className={css.input}
             placeholder="Name"
-            required
+            {...register('name')}
           />
+          {errors.name && <p className={css.error}>{errors.name.message}</p>}
         </div>
 
         <div className={css.formRow}>
@@ -61,11 +106,13 @@ export default function AppointmentForm() {
             <input
               id="phone"
               type="tel"
-              name="phone"
               className={`${css.phone} ${css.input}`}
               placeholder="+380"
-              required
+              {...register('phone')}
             />
+            {errors.phone && (
+              <p className={css.error}>{errors.phone.message}</p>
+            )}
           </div>
 
           <div className={css.formGroup}>
@@ -75,19 +122,21 @@ export default function AppointmentForm() {
             <input
               id="time"
               type="text"
-              name="time"
-              value={time}
+              value={watch('time')}
               className={`${css.time} ${css.input}`}
               readOnly
-              required
             />
+            <input type="hidden" {...register('time')} />
             <TimePicker
-              time={selectedTime}
+              time={watch('time')}
               onTimeChange={value => {
-                setSelectedTime(value);
-                setTime(value);
+                setValue('time', value, {
+                  shouldValidate: true,
+                  shouldDirty: true,
+                });
               }}
             />
+            {errors.time && <p className={css.error}>{errors.time.message}</p>}
           </div>
         </div>
 
@@ -98,11 +147,11 @@ export default function AppointmentForm() {
           <input
             id="email"
             type="email"
-            name="email"
             className={css.input}
             placeholder="Email"
-            required
+            {...register('email')}
           />
+          {errors.email && <p className={css.error}>{errors.email.message}</p>}
         </div>
 
         <div className={css.formGroup}>
@@ -112,21 +161,21 @@ export default function AppointmentForm() {
           <div className={css.commentWrapper}>
             <textarea
               id="comment"
-              name="comment"
               className={`${css.textarea} ${css.input}`}
               placeholder="Comment"
-              required
+              {...register('comment')}
             />
+            {errors.comment && (
+              <p className={css.error}>{errors.comment.message}</p>
+            )}
           </div>
         </div>
 
         <div className={css.actions}>
           <Button type="submit" className={css.btnAppointment}>
-            Send{' '}
+            Send
           </Button>
         </div>
-
-        {/* {error && <p className={css.error}>{error}</p>} */}
       </form>
     </div>
   );

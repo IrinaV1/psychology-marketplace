@@ -5,7 +5,6 @@ import GridCard from '@/components/GridCard/GridCard';
 import { getPsychologists } from '@/lib/firebase/database';
 import { useState } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { sortPsychologists } from '@/app/utils/sortPsychologists';
 
 export default function PsychologistsClient() {
   const [selectedSort, setSelectedSort] = useState('a-z');

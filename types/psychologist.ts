@@ -16,3 +16,12 @@ export interface Psychologist {
   reviews: Review[];
   specialization: string;
 }
+export type Appointment = {
+  psychologistId: string;
+  name: string;
+  phone: string;
+  time: string;
+  email: string;
+  comment: string;
+  createdAt: number;
+};

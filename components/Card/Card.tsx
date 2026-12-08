@@ -165,7 +165,10 @@ export default function Card({ psychologist }: CardProps) {
       </button>
       {isModalOpen && (
         <Modal onClose={closeModal} size="appointment">
-          <AppointmentForm />
+          <AppointmentForm
+            psychologistId={psychologist.id}
+            onClose={closeModal}
+          />
         </Modal>
       )}
     </div>

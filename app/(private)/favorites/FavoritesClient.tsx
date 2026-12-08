@@ -7,7 +7,6 @@ import { useAuthStore } from '@/lib/store/authStore';
 
 import { useRouter } from 'next/navigation';
 import Modal from '@/components/Modal/Modal';
-
 import { useState } from 'react';
 
 import { getFavorites, getPsychologists } from '@/lib/firebase/database';

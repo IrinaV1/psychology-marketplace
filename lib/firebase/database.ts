@@ -1,4 +1,4 @@
-import { Psychologist } from '@/types/psychologist';
+import { Appointment, Psychologist } from '@/types/psychologist';
 import { db } from './firebase';
 import {
   ref,
@@ -12,6 +12,7 @@ import {
   endBefore,
   set,
   remove,
+  push,
 } from 'firebase/database';
 
 type SortCursor = {
@@ -106,4 +107,13 @@ export async function addFavorite(uid: string, id: string) {
 export async function removeFavorite(uid: string, id: string) {
   const favoriteRef = ref(db, `favorites/${uid}/${id}`);
   await remove(favoriteRef);
+}
+
+export async function addAppointment(data: Appointment) {
+  const appointmentsRef = ref(db, 'appointments');
+  const newAppointmentRef = push(appointmentsRef);
+
+  await set(newAppointmentRef, data);
+
+  return newAppointmentRef.key;
 }
