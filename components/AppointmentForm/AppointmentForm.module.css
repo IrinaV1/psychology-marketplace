@@ -4,14 +4,14 @@
 }
 .containerTitle {
   width: 100%;
-  margin-bottom: 40px;
+  margin-bottom: clamp(20px, 3vw, 40px);
 }
 .containerPsychologists {
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
   gap: 14px;
-  margin-bottom: 40px;
+  margin-bottom: clamp(20px, 3vw, 40px);
 }
 .wrapperAbout {
   display: flex;
@@ -111,10 +111,13 @@
   margin-top: 22px;
 }
 .error {
+  position: absolute;
+  bottom: -15px;
+  left: 10px;
   color: #dc3545;
-  font-size: 12px;
-  margin-top: 4px;
-  text-align: center;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: left;
 }
 .visuallyHidden {
   position: absolute;
@@ -145,4 +148,10 @@
 .input[type='time']::-webkit-calendar-picker-indicator {
   cursor: pointer;
   opacity: 0.7;
+}
+@media (max-width: 480px) {
+  .formRow {
+    flex-direction: column;
+    gap: 18px;
+  }
 }

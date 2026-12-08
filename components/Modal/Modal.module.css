@@ -16,20 +16,26 @@
   padding: 64px;
   border-radius: 30px;
   width: 100%;
-
-  min-height: 510px;
+  max-height: calc(100dvh - 32px);
+  /* min-height: 510px; */
   position: relative;
+  scrollbar-width: none;
+  overflow-y: auto;
+}
+.modal::-webkit-scrollbar {
+  display: none;
 }
 .auth {
   max-width: 565px;
+  min-height: 510px;
 }
 .appointment {
   max-width: 600px;
 }
 .closeButton {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: clamp(12px, 2vw, 20px);
+  right: clamp(12px, 2vw, 20px);
   width: 32px;
   height: 32px;
   display: flex;
@@ -43,4 +49,22 @@
 }
 .menuClose {
   stroke: #191a15;
+}
+@media (max-width: 700px) {
+  .backdrop {
+    padding: 24px;
+  }
+  .modal {
+    padding: clamp(24px, 6.25vw, 48px);
+    border-radius: 24px;
+  }
+}
+@media (max-width: 480px) {
+  .backdrop {
+    padding: 16px;
+  }
+
+  .modal {
+    max-height: calc(100dvh - 24px);
+  }
 }
