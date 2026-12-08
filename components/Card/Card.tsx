@@ -15,6 +15,7 @@ import {
   getFavorites,
 } from '@/lib/firebase/database';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import toast from 'react-hot-toast';
 
 interface CardProps {
   psychologist: Psychologist;
@@ -41,9 +42,9 @@ export default function Card({ psychologist }: CardProps) {
   const handleFavoriteClick = async () => {
     if (isLoading) return;
     if (!user) {
-      <Modal onClose={() => closeModal()}>
-        Please log in to manage favorites.
-      </Modal>;
+      toast.error(
+        'Please sign in or register to add psychologists to favorites.'
+      );
       return;
     }
     try {
