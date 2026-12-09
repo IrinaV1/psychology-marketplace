@@ -13,9 +13,9 @@ import { useForm } from 'react-hook-form';
 
 import toast from 'react-hot-toast';
 import { addAppointment } from '@/lib/firebase/database';
-import { Appointment } from '@/types/psychologist';
+import { Appointment, Psychologist } from '@/types/psychologist';
 type AppointmentFormProps = {
-  psychologistId: string;
+  psychologistId: Psychologist;
   onClose: () => void;
 };
 
@@ -44,7 +44,7 @@ export default function AppointmentForm({
     try {
       const appointment: Appointment = {
         ...data,
-        psychologistId,
+        psychologistId: psychologistId.id,
         createdAt: Date.now(),
       };
 
@@ -73,14 +73,14 @@ export default function AppointmentForm({
       <div className={css.containerPsychologists}>
         <Image
           className={css.appointmentAvatar}
-          src="/user.jpg"
-          alt="user"
+          src={psychologistId.avatar_url || '/user.jpg'}
+          alt={psychologistId.name || 'Psychologist'}
           width={44}
           height={44}
         />
         <div className={css.wrapperAbout}>
           <p className={css.profession}>Psychologist</p>
-          <p className={css.userName}>Dr. Sarah Davis</p>
+          <p className={css.userName}>{psychologistId.name}</p>
         </div>
       </div>
       <form onSubmit={handleSubmit(onSubmit)} className={css.form} noValidate>
